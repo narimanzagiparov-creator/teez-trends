@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренды Teez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ════════════════════════════════════════════════
+   ✏️  ДАННЫЕ ДЛЯ РЕДАКТИРОВАНИЯ
+   Меняй только значения после двоеточий
+   ════════════════════════════════════════════════ */
+
+const DATA = {
+
+  /* --- ДАТА ОБНОВЛЕНИЯ --- */
+  updateDate: "21 апреля 2025",
+
+  /* --- КНОПКА СКАЧАТЬ --- */
+  appLink: "https://teez.kz/app",
+
+  /* --- ТОП-3 КАТЕГОРИИ НЕДЕЛИ --- */
+  categories: [
+    {
+      icon: "👟",
+      name: "Кроссовки",
+      growth: "+84%",
+      label: "Рост продаж"
+    },
+    {
+      icon: "🧥",
+      name: "Верхняя одежда",
+      growth: "+61%",
+      label: "Рост продаж"
+    },
+    {
+      icon: "👜",
+      name: "Сумки & Аксессуары",
+      growth: "+47%",
+      label: "Рост продаж"
+    }
+  ],
+
+  /* --- ТОП-5 ТОВАРОВ НЕДЕЛИ --- */
+  products: [
+    {
+      rank: 1,
+      image: "",          // Вставь URL картинки или оставь пустым
+      name: "Nike Air Max 270",
+      category: "Кроссовки",
+      price: "49 990 ₸",
+      badge: "🔥 Хит"
+    },
+    {
+      rank: 2,
+      image: "",
+      name: "Пуховик Moncler Grenoble",
+      category: "Верхняя одежда",
+      price: "189 000 ₸",
+      badge: "⚡ Быстро разбирают"
+    },
+    {
+      rank: 3,
+      image: "",
+      name: "Сумка Tote Canvas",
+      category: "Сумки",
+      price: "12 500 ₸",
+      badge: "✨ Новинка"
+    },
+    {
+      rank: 4,
+      image: "",
+      name: "Худи Essentials Fear of God",
+      category: "Одежда",
+      price: "34 900 ₸",
+      badge: ""
+    },
+    {
+      rank: 5,
+      image: "",
+      name: "Adidas Samba OG White",
+      category: "Кроссовки",
+      price: "38 000 ₸",
+      badge: ""
+    }
+  ]
+
+};
+/* ════════════════════════════════════════════════
+   Конец блока данных — дальше не трогай 🙂
+   ════════════════════════════════════════════════ */
+</script>
+
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: rgba(255,255,255,0.07);
+    --accent: #e8ff47;
+    --accent2: #ff5f3d;
+    --text: #f0f0f0;
+    --muted: #666;
+    --card-r: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Onest', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 32px 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--accent) 0%, #fff 60%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .logo-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: middle;
+    margin-bottom: 10px;
+    -webkit-text-fill-color: initial;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .header-tag {
+    background: var(--accent);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 2px;
+    background: rgba(232,255,71,0.1);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .cat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    padding: 18px 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    animation: fadeUp 0.5s both;
+  }
+
+  .cat-card:nth-child(1) { animation-delay: 0.1s; }
+  .cat-card:nth-child(2) { animation-delay: 0.2s; }
+  .cat-card:nth-child(3) { animation-delay: 0.3s; }
+
+  .cat-card:active { transform: scale(0.97); }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cat-card:hover::before { opacity: 1; }
+
+  .cat-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .cat-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .cat-growth {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .cat-label {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .prod-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    animation: fadeUp 0.5s both;
+  }
+
+  .prod-card:nth-child(1) { animation-delay: 0.1s; }
+  .prod-card:nth-child(2) { animation-delay: 0.18s; }
+  .prod-card:nth-child(3) { animation-delay: 0.26s; }
+  .prod-card:nth-child(4) { animation-delay: 0.34s; }
+  .prod-card:nth-child(5) { animation-delay: 0.42s; }
+
+  .prod-card:active { transform: scale(0.98); }
+
+  .prod-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--border);
+    min-width: 30px;
+    text-align: center;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .prod-card:first-child .prod-rank { color: var(--accent); }
+  .prod-card:nth-child(2) .prod-rank { color: rgba(232,255,71,0.4); }
+  .prod-card:nth-child(3) .prod-rank { color: rgba(232,255,71,0.2); }
+
+  .prod-image {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    background: var(--surface2);
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+  }
+
+  .prod-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .prod-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+  }
+
+  .prod-image-placeholder svg {
+    width: 28px;
+    height: 28px;
+    opacity: 0.2;
+  }
+
+  .prod-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .prod-badge {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .prod-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+  }
+
+  .prod-category {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .prod-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .update-date {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .update-date span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .btn-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Onest', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    border: none;
+    border-radius: 100px;
+    padding: 16px 36px;
+    width: 100%;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 30px rgba(232,255,71,0.2);
+  }
+
+  .btn-download:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 15px rgba(232,255,71,0.1);
+  }
+
+  .btn-icon {
+    font-size: 18px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header { animation: fadeUp 0.6s ease both; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">TEEZ<span class="logo-dot"></span></div>
+    <div class="header-sub">Маркетплейс одежды</div>
+    <div class="header-tag">🔥 Тренды недели</div>
+  </header>
+
+  <!-- CATEGORIES -->
+  <div class="section-title">
+    <span class="section-num">01</span>
+    Топ категории
+  </div>
+
+  <div class="categories-grid" id="categories-container"></div>
+
+  <div class="divider"></div>
+
+  <!-- PRODUCTS -->
+  <div class="section-title">
+    <span class="section-num">02</span>
+    Топ товары
+  </div>
+
+  <div class="products-list" id="products-container"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="update-date">Обновлено: <span id="update-date-text"></span></div>
+    <a class="btn-download" id="app-btn" href="#">
+      <span class="btn-icon">📲</span>
+      Скачать приложение Teez
+    </a>
+  </div>
+
+</div>
+
+<script>
+  /* Рендер категорий */
+  const catContainer = document.getElementById('categories-container');
+  DATA.categories.forEach(cat => {
+    catContainer.innerHTML += `
+      <div class="cat-card">
+        <span class="cat-icon">${cat.icon}</span>
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-growth">${cat.growth}</div>
+        <div class="cat-label">${cat.label}</div>
+      </div>
+    `;
+  });
+
+  /* Плейсхолдер-иконка */
+  const placeholderSVG = `
+    <div class="prod-image-placeholder">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="3" stroke="white" stroke-width="1.5"/>
+        <circle cx="8.5" cy="8.5" r="1.5" stroke="white" stroke-width="1.5"/>
+        <path d="M21 15L16 10L5 21" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  `;
+
+  /* Рендер товаров */
+  const prodContainer = document.getElementById('products-container');
+  DATA.products.forEach(prod => {
+    const imageContent = prod.image
+      ? `<img src="${prod.image}" alt="${prod.name}" onerror="this.parentNode.innerHTML='${placeholderSVG.replace(/`/g,"'")}'"/>`
+      : placeholderSVG;
+
+    prodContainer.innerHTML += `
+      <div class="prod-card">
+        <div class="prod-rank">${String(prod.rank).padStart(2,'0')}</div>
+        <div class="prod-image">${imageContent}</div>
+        <div class="prod-info">
+          ${prod.badge ? `<span class="prod-badge">${prod.badge}</span>` : ''}
+          <div class="prod-name">${prod.name}</div>
+          <div class="prod-category">${prod.category}</div>
+          <div class="prod-price">${prod.price}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  /* Дата и ссылка */
+  document.getElementById('update-date-text').textContent = DATA.updateDate;
+  document.getElementById('app-btn').href = DATA.appLink;
+</script>
+
+</body>
+</html>
